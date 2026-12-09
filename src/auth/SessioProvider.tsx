@@ -1,6 +1,7 @@
 // El proveïdor de sessió: guarda, recupera i esborra la sessió
 // ------------------------------------------------------------
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { googleLogout } from '@react-oauth/google'
 
 import { ADMINS, CLAU_SESSIO } from '../config.ts'
 import { SessioContext, type ValorSessio } from './SessioContext.ts'
@@ -38,7 +39,9 @@ export function SessioProvider({ children }: { children: ReactNode }) {
   //   2) desa-la a l'estat amb setSessio
   //   3) desa-la al localStorage (clau CLAU_SESSIO, en JSON)
   const iniciaSessio = useCallback((credencial: string) => {
-    console.warn('Falta fer el TODO 7 (iniciaSessio)', credencial)
+    const nova = creaSessio(credencial)
+    setSessio(nova)
+    localStorage.setItem(CLAU_SESSIO, JSON.stringify(nova))
   }, [])
 
   // TODO 8 · Tancar sessió:
@@ -46,7 +49,9 @@ export function SessioProvider({ children }: { children: ReactNode }) {
   //   2) esborra la sessió del localStorage
   //   3) posa l'estat a null
   const tancaSessio = useCallback(() => {
-    console.warn('Falta fer el TODO 8 (tancaSessio)')
+    googleLogout()
+    localStorage.removeItem(CLAU_SESSIO)
+    setSessio(null)
   }, [])
 
   // Caducitat: tanquem la sessió just quan el token caduca (1 hora).

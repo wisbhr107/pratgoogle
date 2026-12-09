@@ -32,7 +32,11 @@ export function claimsAUsuari(claims: ClaimsGoogle): Usuari {
  */
 export function creaSessio(credencial: string): Sessio {
   const claims = descodificaCredencial(credencial)
-  throw new Error('Falta fer el TODO 6 (creaSessio)')
+  return {
+    usuari: claimsAUsuari(claims),
+    credencial,
+    caduca: claims.exp * 1000,
+  }
 }
 
 /** Una sessió ha caducat quan l'hora actual ja ha passat l'instant «caduca». */
