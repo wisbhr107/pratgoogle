@@ -2,6 +2,7 @@
 // ------------------------------------------------------------
 import { useState } from 'react'
 import { Navigate, useLocation } from 'react-router'
+import { GoogleLogin } from '@react-oauth/google'
 import { useSessio } from '../auth/useSessio.ts'
 
 export function Login() {
@@ -29,7 +30,22 @@ export function Login() {
           - onError: desa un missatge d'error a setError
         Props visuals recomanades: text="signin_with" shape="pill" size="large"
       */}
-      <p className="pendent">Aquí hi anirà el botó «Inicia la sessió amb Google» (TODO 10).</p>
+      <div className="boto-google">
+        <GoogleLogin
+          onSuccess={(resposta) => {
+            try {
+              setError(null)
+              iniciaSessio(resposta.credential ?? '')
+            } catch {
+              setError('La credencial de Google no és vàlida.')
+            }
+          }}
+          onError={() => setError('Google no ha pogut completar l’inici de sessió.')}
+          text="signin_with"
+          shape="pill"
+          size="large"
+        />
+      </div>
 
       {error && <p className="error">{error}</p>}
     </section>
