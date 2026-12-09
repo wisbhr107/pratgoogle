@@ -1,6 +1,7 @@
 // Llegir el token d'identitat (JWT) que ens dona Google
 // ------------------------------------------------------------
 import type { ClaimsGoogle, Sessio, Usuari } from './tipus.ts'
+import { jwtDecode } from 'jwt-decode'
 
 /**
  * TODO 4 · Descodifica la credencial (un JWT) i retorna els claims.
@@ -8,7 +9,7 @@ import type { ClaimsGoogle, Sessio, Usuari } from './tipus.ts'
  * ATENCIÓ: descodificar NO és verificar (no es comprova la firma).
  */
 export function descodificaCredencial(credencial: string): ClaimsGoogle {
-  throw new Error('Falta fer el TODO 4 (descodificaCredencial)')
+  return jwtDecode<ClaimsGoogle>(credencial)
 }
 
 /**
