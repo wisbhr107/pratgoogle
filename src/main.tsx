@@ -2,6 +2,7 @@
 // ------------------------------------------------------------
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { GoogleOAuthProvider } from '@react-oauth/google'
 import { BrowserRouter } from 'react-router'
 
 import App from './App.tsx'
@@ -15,12 +16,14 @@ import './index.css'
 // No t'oblidis de l'import de '@react-oauth/google' a dalt de tot.
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
-      <ArticlesProvider>
-        <SessioProvider>
-          <App />
-        </SessioProvider>
-      </ArticlesProvider>
-    </BrowserRouter>
+    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID} locale="ca">
+      <BrowserRouter>
+        <ArticlesProvider>
+          <SessioProvider>
+            <App />
+          </SessioProvider>
+        </ArticlesProvider>
+      </BrowserRouter>
+    </GoogleOAuthProvider>
   </StrictMode>,
 )
