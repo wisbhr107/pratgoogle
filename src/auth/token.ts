@@ -17,7 +17,13 @@ export function descodificaCredencial(credencial: string): ClaimsGoogle {
  *   id ← sub · nom ← name · email ← email · foto ← picture · emailVerificat ← email_verified
  */
 export function claimsAUsuari(claims: ClaimsGoogle): Usuari {
-  throw new Error('Falta fer el TODO 5 (claimsAUsuari)')
+  return {
+    id: claims.sub,
+    nom: claims.name,
+    email: claims.email,
+    foto: claims.picture,
+    emailVerificat: claims.email_verified,
+  }
 }
 
 /**
